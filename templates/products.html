@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}All Products | Grocerio{% endblock %}
+{% block content %}
+<h1>All grocery products</h1><p class="muted">Explore the full supermarket collection.</p>
+<form class="toolbar" method="get" action="{{ url_for('products') }}">
+<input type="search" name="q" placeholder="Search any product..." value="{{ query }}" style="max-width:300px">
+<select name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c }}" {% if selected_category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+<select name="sort"><option value="">Sort by</option><option value="low" {% if sort=='low' %}selected{% endif %}>Price: low to high</option><option value="high" {% if sort=='high' %}selected{% endif %}>Price: high to low</option></select>
+<button type="submit">Apply</button><a class="btn light" href="{{ url_for('products') }}">Clear</a>
+</form>
+<p class="muted small">{{ products|length }} product(s) found{% if query %} for “{{ query }}”{% endif %}</p>
+{% if products %}<div class="grid section">{% for p in products %}
+<article class="card"><a href="{{ url_for('product_detail', product_id=p.id) }}"><img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy"><div class="cardbody"><h3>{{ p.name }}</h3><div class="unit">{{ p.category }} · {{ p.unit }}</div><div class="price">₹{{ '%.2f'|format(p.price) }}</div><div class="small muted">In stock</div></div></a><div class="cardbody" style="padding-top:0"><form action="{{ url_for('add_to_cart', product_id=p.id) }}" method="post"><button type="submit">Add to Basket</button></form></div></article>
+{% endfor %}</div>{% else %}<div class="empty section"><h2>No matching product found</h2><p class="muted">Try another name, such as Pineapple, Muskmelon, Dry Grapes or Milk.</p><a class="btn" href="{{ url_for('products') }}">Browse all products</a></div>{% endif %}
+{% endblock %}

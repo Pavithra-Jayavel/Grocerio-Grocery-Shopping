@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}{{ category_name }} | Grocerio{% endblock %}
+{% block content %}<h1>{{ category_name }}</h1><p class="muted">{{ products|length }} products in this category.</p>
+<div class="grid section">{% for p in products %}<article class="card"><a href="{{ url_for('product_detail', product_id=p.id) }}"><img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy"><div class="cardbody"><h3>{{ p.name }}</h3><div class="unit">{{ p.unit }}</div><div class="price">₹{{ '%.2f'|format(p.price) }}</div></div></a><div class="cardbody" style="padding-top:0"><form action="{{ url_for('add_to_cart', product_id=p.id) }}" method="post"><button type="submit">Add to Basket</button></form></div></article>{% endfor %}</div>
+{% endblock %}

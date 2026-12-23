@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Grocerio Grocery{% endblock %}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f7f8f2;color:#26332a;line-height:1.55}
+a{text-decoration:none;color:inherit}
+.topbar{background:#174b35;color:#fff;text-align:center;padding:8px;font-size:13px}
+header{background:#fff;box-shadow:0 3px 16px #173b2514;position:sticky;top:0;z-index:5}
+.navwrap{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:22px;justify-content:space-between;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:800;color:#17613d;letter-spacing:-1px}.logo span{color:#e49b35}
+nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:600}
+nav a:hover{color:#e28c25}
+.search{display:flex;gap:6px;min-width:230px}
+.search input{width:100%;min-width:0;padding:10px 12px;border:1px solid #dce5dc;border-radius:9px;font-size:14px}
+button,.btn{border:0;background:#197347;color:white;padding:10px 16px;border-radius:9px;font-weight:700;cursor:pointer;display:inline-block;text-align:center;transition:.2s}
+button:hover,.btn:hover{background:#105b36;transform:translateY(-1px)}
+.btn.light{background:#fff;color:#17613d;border:1px solid #cfe0d3}
+.container{max-width:1200px;margin:28px auto;padding:0 22px}
+h1,h2,h3{line-height:1.2}h1{font-size:36px}h2{font-size:27px;margin-bottom:16px}
+.muted{color:#738078}.small{font-size:13px}
+.flash{padding:12px 16px;border-radius:9px;margin:12px 0}.success{background:#e3f6e9;color:#17613d}.error{background:#fff0e9;color:#a33b20}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:#fff;border:1px solid #e8eee7;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #1b45200b;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #1b452018}
+.card img{width:100%;height:185px;object-fit:cover;display:block;background:#edf2e9}
+.cardbody{padding:15px}.cardbody h3{font-size:17px;margin-bottom:6px}.price{color:#17613d;font-size:19px;font-weight:800;margin:9px 0}.unit{font-size:12px;color:#7b887f}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.actions form{margin:0}
+.hero{background:linear-gradient(110deg,#174b35,#2d8656);border-radius:22px;padding:48px;color:#fff;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;overflow:hidden}
+.hero p{max-width:520px;margin:14px 0 22px;color:#e6f4e9}.hero .tag{display:inline-block;background:#ffffff22;padding:6px 12px;border-radius:20px;font-size:13px;margin-bottom:14px}
+.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 10px 12px #092b1c55)}
+.section{margin:35px 0}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.category-pill{background:#fff;padding:17px 12px;text-align:center;border-radius:13px;border:1px solid #e5ede5;font-weight:700;color:#225b3d}
+.category-pill:hover{background:#eaf5ed}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.toolbar input,.toolbar select,.field input,.field textarea,.field select{padding:11px;border:1px solid #dce5dc;border-radius:9px;width:100%;font:inherit}
+.toolbar select{width:auto}.empty{background:#fff;border-radius:16px;padding:40px;text-align:center}
+.panel{background:#fff;padding:22px;border-radius:16px;border:1px solid #e6ece5}
+.cartrow{display:grid;grid-template-columns:90px 1fr auto auto auto;gap:15px;align-items:center;padding:15px 0;border-bottom:1px solid #edf0eb}
+.cartrow img{width:85px;height:75px;object-fit:cover;border-radius:10px}
+.qty{width:75px;padding:8px;border:1px solid #dce5dc;border-radius:8px}
+.summary{max-width:420px;margin:20px 0 0 auto;background:#f3f7f1;border-radius:13px;padding:18px}
+.summary div{display:flex;justify-content:space-between;padding:6px 0}.summary .grand{font-size:20px;font-weight:800;color:#17613d;border-top:1px solid #d9e4d8;margin-top:8px;padding-top:12px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-weight:700;margin-bottom:6px}.field.full{grid-column:1/-1}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}.detail img{width:100%;max-height:460px;object-fit:cover;border-radius:18px}
+footer{background:#153e2d;color:#e8f2eb;margin-top:50px;padding:28px 22px;text-align:center}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.category-grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:620px){.navwrap{gap:12px}.search{order:3;width:100%}nav{gap:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card img{height:145px}.container{padding:0 14px}.hero{padding:28px}.hero h1{font-size:29px}.category-grid{grid-template-columns:repeat(2,1fr)}.cartrow{grid-template-columns:65px 1fr;gap:10px}.cartrow img{width:65px;height:65px}.cartrow>*:nth-child(n+3){grid-column:2}.formgrid,.detail{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">Fresh groceries • Great everyday prices • Delivery across your neighbourhood</div>
+<header><div class="navwrap">
+<a class="logo" href="{{ url_for('home') }}">Grocerio<span>.</span></a>
+<nav>
+<a href="{{ url_for('home') }}">Home</a>
+<a href="{{ url_for('products') }}">All Products</a>
+<a href="{{ url_for('category_page', category_name='Fruits') }}">Fruits</a>
+<a href="{{ url_for('category_page', category_name='Vegetables') }}">Vegetables</a>
+<a href="{{ url_for('category_page', category_name='Dairy Products') }}">Dairy</a>
+<a href="{{ url_for('cart') }}">Basket ({{ cart_count }})</a>
+</nav>
+<form class="search" action="{{ url_for('products') }}" method="get">
+<input type="search" name="q" placeholder="Search pineapple, muskmelon..." value="{{ request.args.get('q','') }}">
+<button type="submit">Search</button>
+</form>
+</div></header>
+<main class="container">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer><strong>Grocerio Grocery</strong><p class="small">Fresh choices for every Indian kitchen. Demo shopping website.</p><p class="small">All prices are in Indian Rupees (₹).</p></footer>
+</body></html>

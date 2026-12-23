@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Checkout | Grocerio{% endblock %}
+{% block content %}<h1>Delivery details</h1><p class="muted">Guest checkout — no account required.</p><div class="grid section" style="grid-template-columns:1.2fr .8fr"><section class="panel"><form action="{{ url_for('place_order') }}" method="post" class="formgrid">
+<div class="field"><label>Full name</label><input name="name" required minlength="2"></div>
+<div class="field"><label>Mobile number</label><input name="mobile" type="tel" pattern="[0-9]{10}" maxlength="10" required></div>
+<div class="field full"><label>Delivery address</label><textarea name="address" rows="3" required minlength="8"></textarea></div>
+<div class="field"><label>City</label><input name="city" required></div>
+<div class="field"><label>State</label><input name="state" value="Tamil Nadu" required></div>
+<div class="field"><label>PIN code</label><input name="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></div>
+<div class="field full"><label>Payment method</label><select name="payment"><option>Cash on Delivery</option></select><p class="small muted">Demo checkout only. No online payment details are collected.</p></div>
+<div class="field full"><button type="submit">Place Order</button></div>
+</form></section><aside class="panel"><h2>Order summary</h2>{% for item in items %}<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #edf0eb"><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>₹{{ '%.2f'|format(item.line_total) }}</strong></div>{% endfor %}<div class="summary" style="margin:14px 0 0"><div><span>Subtotal</span><strong>₹{{ '%.2f'|format(subtotal) }}</strong></div><div><span>Delivery</span><strong>₹{{ '%.2f'|format(delivery) }}</strong></div><div class="grand"><span>Total</span><span>₹{{ '%.2f'|format(total) }}</span></div></div></aside></div>{% endblock %}
